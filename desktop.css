@@ -1,0 +1,53 @@
+html,body{min-width:760px;min-height:620px;height:100%;overflow:auto}body{user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 75% 25%,#643338,#241418 85%)}[hidden]{display:none!important}button:focus-visible{outline:3px solid #fff2a3;outline-offset:4px}#game-layout{display:flex;justify-content:center;align-items:center;gap:44px;min-height:100%;padding:20px 28px}.side{width:282px;flex:0 0 282px;color:#d8baa4}.eyebrow{font-size:10px;letter-spacing:2px;color:#c69b6a}.side h2{font-size:32px;line-height:1.17;letter-spacing:-1px;color:#fff0d6;margin:15px 0}.side>p{font-size:13px;line-height:1.7}.stat-card{background:linear-gradient(120deg,#7b4d32,#4b2b27);border:1px solid #ad7e4c;border-radius:16px;padding:17px;margin:23px 0;box-shadow:0 5px 14px #16070d44}.stat-card>span{font-size:10px;letter-spacing:1.5px}.stat-card strong{display:block;color:#ffdf94;font-size:37px;font-weight:850;margin:5px 0}#desktop-progress{font-size:12px}.instructions{font-size:12px;line-height:1.6}.instructions h3{color:#ffe3b4;font-size:16px}.instructions p{margin:8px 0}.instructions b{color:#ffd576}.keys{font-size:10px;margin:22px 0 12px;color:#b79786}kbd{font-family:inherit;background:#4a3030;border:1px solid #7e5a49;border-radius:4px;padding:3px 5px;color:#edd6b3}.subtle{background:#54352c;border:1px solid #9b7149;border-radius:10px;padding:10px 18px;color:#ead0ad;font-size:12px}.platform-note{font-size:10px!important;color:#a78779}#stage{flex:0 0 520px;width:520px}#stage main{max-width:none;width:520px;padding:8px 10px 12px}#stage #meta{display:flex}header{margin-bottom:15px}header small{font-size:8px}h1{font-size:27px;margin:4px 0}header button{width:43px;height:43px;font-size:24px}#board{--trayh:142px;grid-template-rows:repeat(3,142px);gap:13px 9px;padding:15px 13px 19px}.tray{height:142px}.coin{height:55px}.coin b{font-size:25px}.actions{margin:22px 5px 0}.actions #deal{min-height:67px;font-size:27px}#overlay{z-index:200}#dialog{width:420px}#start-screen{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(ellipse at top,#70412e,#241418)}.welcome{text-align:center;padding:36px 46px;border:2px solid #b98952;border-radius:28px;background:#482c28;box-shadow:0 20px 80px #10070baa}.welcome small{font-size:9px;letter-spacing:2px;color:#d7b08c}.welcome h1{font-size:38px;margin:15px 0;color:#ffe6ac}.welcome p{font-size:15px;line-height:1.8;color:#d9bda5}.welcome button{background:linear-gradient(#91df36,#4cae0a);border:3px solid #d5e9a3;border-radius:14px;padding:15px 55px;font-weight:850;font-size:19px;color:white;box-shadow:0 4px #2e6a10}.welcome button:disabled{opacity:.5}#platform-status{font-size:11px;min-height:20px;margin-bottom:0}.discovery-card{top:17%;left:calc(50% + 160px)}@media(max-width:940px){#game-layout{gap:20px;padding:12px}.side{width:215px;flex-basis:215px}.side h2{font-size:27px}.discovery-card{left:calc(50% + 115px)}}@media(max-height:690px){#game-layout{align-items:flex-start;padding-top:12px;padding-bottom:10px}.side h2{font-size:27px}.stat-card{margin:15px 0}.keys{margin-top:15px}}
+/* Minimal desktop game view: only the board and bottom controls. */
+#game-layout{display:grid;place-items:center;min-height:100vh;height:100vh;padding:0}
+.discovery-party .discovery-card{left:50%}
+#stage,#stage main{width:470px;max-width:470px;height:100vh}
+#stage{display:flex;justify-content:center}
+#stage header,#stage #meta{display:none}
+#stage main{display:flex;flex-direction:column;box-sizing:border-box;padding:12px 10px 18px}
+#board{margin:0;flex:1 1 auto;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));height:auto}
+.tray{height:auto;min-height:0}
+#board .tray.selected{border-color:#ffe399;box-shadow:0 0 0 1px #ffdd8770,0 0 9px 2px #ffce6355,inset 0 0 10px #ffda5c30}
+/* Ten positions follow the actual stretched tray height. */
+#board .tray:not(.locked){background:repeating-linear-gradient(to bottom,transparent 0 calc(10% - 1px),#481c1880 calc(10% - 1px) 10%),linear-gradient(90deg,#713323,#934b32 50%,#713323)}
+#board .tray .coin{top:calc(4px + var(--i) * (100% - 63px) / 9);bottom:auto}
+.actions{display:flex!important;flex:0 0 67px;align-items:center;justify-content:center;gap:12px;margin:18px 0 0!important}
+.actions #deal{flex:1;max-width:none}
+.actions .music-button{display:grid;width:67px;height:67px;flex:0 0 67px;place-items:center;border:5px solid #e8d2a3;border-radius:22px;background:linear-gradient(#eed5a5,#b78047);box-shadow:0 5px 0 #7e5136;color:#593a29;font-size:29px;font-weight:900}
+@media(max-height:690px){#game-layout{align-items:center;padding-top:0}.actions{margin-top:10px!important;flex-basis:58px}.actions .music-button{width:58px;height:58px;flex-basis:58px}}
+
+/* Mobile-only portrait layout. Desktop rules above remain unchanged. */
+@media (hover:none) and (pointer:coarse) and (max-width:1024px), (hover:none) and (pointer:coarse) and (max-height:600px) {
+ html,body{min-width:0;min-height:0;width:100%;height:100%;overflow:hidden}
+ #game-layout{display:flex;justify-content:center;align-items:center;width:100%;height:100svh;min-height:0;padding:8px;gap:0}
+ #stage{display:block;flex:none;width:min(100%,560px);max-width:560px;height:100%;min-width:0}
+ #stage main{width:100%;max-width:none;height:100%;min-height:0;padding:4px 2px 10px;display:flex;flex-direction:column}
+ #board{width:100%;flex:1 1 0;min-height:0;height:auto;grid-template-rows:repeat(3,minmax(0,1fr));gap:10px 5px;padding:10px 7px 14px;border-width:4px;border-radius:22px}
+ .tray{min-height:0;height:auto}
+ #board .tray .coin{height:clamp(36px,12vw,60px);top:calc(4px + var(--i)*(100% - clamp(36px,12vw,60px) - 8px)/9)}
+ .coin b{font-size:clamp(16px,5vw,26px)}
+ .actions{flex:0 0 60px;margin:14px 2px 0!important;gap:10px}
+ .actions #deal{min-height:60px;font-size:clamp(18px,5.3vw,27px)}
+ .actions .music-button{height:60px;width:60px;flex:0 0 60px;border-width:4px;border-radius:18px}
+ #start-screen{padding:16px}.welcome{max-width:100%;padding:24px 16px}.welcome h1{font-size:clamp(24px,7vw,38px)}
+ #dialog{max-width:100%;width:420px}
+}
+@media (hover:none) and (pointer:coarse) and (orientation:landscape) {
+ body::after{content:'Поверните устройство вертикально';position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:30px;text-align:center;font:700 24px/1.4 system-ui,sans-serif;color:#fff0d6;background:#301619}
+ #game-layout,#start-screen,#overlay{visibility:hidden;pointer-events:none}
+}
+
+/* Scale the coin artwork and the ten stack positions with the actual tray. */
+#board .tray .coin{
+ height:28%;
+ top:calc(4px + var(--i) * (72% - 8px) / 9);
+ bottom:auto;
+}
+
+.privacy-note{max-width:420px;margin:14px auto 0;font-size:12px;line-height:1.45;opacity:.72;text-align:center}
+/* Clarity and platform-friendly disclosure on the launch screen. */
+.privacy-note{max-width:420px;margin:14px auto 0;font-size:12px;line-height:1.45;opacity:.72;text-align:center}
+
+/* Keep platform diagnostics out of the launch screen. */
+#platform-status{display:none!important}
